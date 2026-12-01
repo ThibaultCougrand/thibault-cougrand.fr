@@ -162,6 +162,41 @@ body {
     animation: drop 1.6s ease-in-out infinite;
 }
 
+/* ---------- Sections ---------- */
+
+section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem;
+}
+
+.kicker {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+h2 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 800;
+    margin-bottom: 2.2rem;
+    letter-spacing: -0.02em;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* ---------- Keyframes ---------- */
 
 @keyframes pop {
