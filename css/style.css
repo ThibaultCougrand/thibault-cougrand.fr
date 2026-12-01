@@ -435,6 +435,40 @@ h2 {
     font-size: 0.88rem;
 }
 
+/* ---------- Contact ---------- */
+
+.contact-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+}
+
+.ccard {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 12px;
+    padding: 0.9rem 1.4rem;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.92rem;
+    transition:
+        transform 0.25s,
+        border-color 0.25s;
+}
+
+.ccard:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 2rem 1rem 3rem;
+}
+
 /* ---------- Keyframes ---------- */
 
 @keyframes pop {
