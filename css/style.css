@@ -111,6 +111,33 @@ body {
     animation: blink 1s step-end infinite;
 }
 
+.hero .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.4rem;
+    z-index: 1;
+    animation: rise 0.8s 0.45s ease both;
+}
+
+.tag {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.tag:hover {
+    transform: translateY(-3px) scale(1.1);
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+}
+
 /* ---------- Keyframes ---------- */
 
 @keyframes pop {
