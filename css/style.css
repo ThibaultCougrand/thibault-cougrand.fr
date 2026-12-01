@@ -371,6 +371,70 @@ h2 {
     font-weight: 600;
 }
 
+/* ---------- Projets ---------- */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.projects a {
+    text-decoration: none;
+}
+
+.project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.3rem;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.3s,
+        border-color 0.3s;
+}
+
+.project::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(56, 189, 248, 0.08) 50%,
+        transparent 70%
+    );
+    transform: translateX(-100%);
+}
+
+.project:hover::after {
+    transform: translateX(100%);
+    transition: transform 0.8s;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent2);
+}
+
+.project h3 {
+    font-size: 1.05rem;
+    color: #e6edf7;
+}
+
+.project .stack {
+    color: var(--accent3);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 0.3rem 0 0.5rem;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
 /* ---------- Keyframes ---------- */
 
 @keyframes pop {
