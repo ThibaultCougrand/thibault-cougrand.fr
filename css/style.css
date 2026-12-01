@@ -23,3 +23,80 @@ html {
     overflow-x: clip;
 }
 
+body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    height: 100vh;
+    height: 100svh;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    perspective: 900px;
+    /* donne la profondeur au recul du hero-content */
+    /* Fond transparent : le navy vient du body, les particules Three.js restent visibles derrière */
+    background: 
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(56, 189, 248, 0.18), transparent), 
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(167, 139, 250, 0.15), transparent), 
+        radial-gradient(ellipse 40% 40% at 60% 10%, rgba(52, 211, 153, 0.10), transparent);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    will-change: transform, opacity;
+}
+
+.avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #0b1120;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.35);
+    will-change: transform; /* Mis en place pour éviter la saccade sur l'annimation du texte */
+    animation: pop 0.5s ease-out both, floaty 6s ease-in-out 0.5s infinite;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ---------- Keyframes ---------- */
+
+@keyframes pop {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes floaty {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
