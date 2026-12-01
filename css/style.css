@@ -45,10 +45,22 @@ body {
     perspective: 900px;
     /* donne la profondeur au recul du hero-content */
     /* Fond transparent : le navy vient du body, les particules Three.js restent visibles derrière */
-    background: 
-        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(56, 189, 248, 0.18), transparent), 
-        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(167, 139, 250, 0.15), transparent), 
-        radial-gradient(ellipse 40% 40% at 60% 10%, rgba(52, 211, 153, 0.10), transparent);
+    background:
+        radial-gradient(
+            ellipse 60% 50% at 20% 20%,
+            rgba(56, 189, 248, 0.18),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 50% 40% at 80% 70%,
+            rgba(167, 139, 250, 0.15),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 40% 40% at 60% 10%,
+            rgba(52, 211, 153, 0.1),
+            transparent
+        );
 }
 
 .hero-content {
@@ -72,7 +84,9 @@ body {
     margin-bottom: 1.2rem;
     box-shadow: 0 0 40px rgba(56, 189, 248, 0.35);
     will-change: transform; /* Mis en place pour éviter la saccade sur l'annimation du texte */
-    animation: pop 0.5s ease-out both, floaty 6s ease-in-out 0.5s infinite;
+    animation:
+        pop 0.5s ease-out both,
+        floaty 6s ease-in-out 0.5s infinite;
     position: relative;
     z-index: 1;
 }
@@ -86,7 +100,13 @@ body {
 }
 
 .hero h1 span {
-    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent2),
+        var(--accent3),
+        var(--accent)
+    );
     background-size: 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -130,7 +150,10 @@ body {
     font-size: 0.85rem;
     color: var(--text);
     text-decoration: none;
-    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    transition:
+        transform 0.25s,
+        border-color 0.25s,
+        background 0.25s;
 }
 
 .tag:hover {
@@ -190,7 +213,9 @@ h2 {
 .reveal {
     opacity: 0;
     transform: translateY(36px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
 }
 
 .reveal.visible {
@@ -211,7 +236,10 @@ h2 {
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 1.2rem 1.3rem;
-    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    transition:
+        transform 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
 }
 
 .skill-card:hover {
@@ -267,6 +295,80 @@ h2 {
     color: var(--muted);
     font-size: 0.82rem;
     margin-top: 0.6rem;
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    background: linear-gradient(var(--accent), var(--accent2), transparent);
+}
+
+.titem {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.titem::before {
+    content: "";
+    position: absolute;
+    left: -2rem;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+.titem .date {
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.titem h3 {
+    font-size: 1.1rem;
+    margin-top: 0.15rem;
+}
+
+.titem .place {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.titem ul {
+    margin: 0.5rem 0 0 1.1rem;
+    color: #c7d2e2;
+    font-size: 0.93rem;
+}
+
+.titem li {
+    margin-bottom: 0.3rem;
+}
+
+.titem a {
+    color: var(--accent3);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.titem .stack {
+    color: var(--accent2);
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 /* ---------- Keyframes ---------- */
