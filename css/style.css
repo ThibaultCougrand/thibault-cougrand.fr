@@ -30,6 +30,7 @@ body {
 }
 
 /* ---------- Hero ---------- */
+
 .hero {
     height: 100vh;
     height: 100svh;
@@ -195,6 +196,77 @@ h2 {
 .reveal.visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* ---------- Skills ---------- */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.3rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 32px rgba(56, 189, 248, 0.15);
+}
+
+.skill-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.dot.v {
+    background: var(--accent2);
+    box-shadow: 0 0 8px var(--accent2);
+}
+
+.dot.g {
+    background: var(--accent3);
+    box-shadow: 0 0 8px var(--accent3);
+}
+
+.bar {
+    height: 7px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-top: 0.35rem;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 0.6rem;
 }
 
 /* ---------- Keyframes ---------- */

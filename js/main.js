@@ -42,7 +42,7 @@ function tick() {
 tick();
 
 // =============================================================
-// Apparition au scroll des éléments reveal
+// Apparition au scroll des éléments reveal + jauges animées 
 // Les éléments avec la classe `.reveal` deviennent visibles (via la
 // classe `visible`, que le CSS utilise pour afficher/animer) dès que
 // 15 % d'entre eux entrent dans le viewport.
@@ -53,9 +53,14 @@ tick();
 const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
         if (e.isIntersecting) {
-            // L'élément est visible : on lui ajoute la classe `visible`
-            // (c'est le CSS qui fait alors apparaître l'élément).
             e.target.classList.add("visible");
+
+            // Si l'élément contient des barres de compétences
+            // (`.bar i`), on les remplit une par une avec 120 ms
+            // d'écart pour créer un effet en cascade.
+            e.target.querySelectorAll(".bar i").forEach((b, i) => {
+                setTimeout(() => { b.style.width = b.dataset.w; }, i * 120);
+            });
 
             // L'animation ne doit se produire qu'une seule fois :
             // on arrête d'observer cet élément.
