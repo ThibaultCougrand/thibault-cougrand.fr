@@ -93,6 +93,24 @@ body {
     animation: shimmer 6s linear infinite;
 }
 
+.hero .role {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+    z-index: 1;
+    animation: rise 0.8s 0.3s ease both;
+}
+
+.typing {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.typing::after {
+    content: "▌";
+    animation: blink 1s step-end infinite;
+}
+
 /* ---------- Keyframes ---------- */
 
 @keyframes pop {
@@ -130,5 +148,11 @@ body {
 @keyframes shimmer {
     to {
         background-position: 300% 0;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
     }
 }
