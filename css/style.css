@@ -1,0 +1,25 @@
+:root {
+    --bg: #0b1120;
+    --card: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #e6edf7;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    font-family: "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* clip (et non hidden) : ne crée pas de conteneur de scroll, position: sticky continue de fonctionner */
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
