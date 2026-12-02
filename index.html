@@ -1,377 +1,320 @@
 <!doctype html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Thibault Cougrand — Développeur Full Stack</title>
-        <link rel="stylesheet" href="css/style.css" />
-    </head>
 
-    <body>
-        <header class="hero">
-            <div class="hero-content">
-                <div class="avatar">TC</div>
-                <h1>Thibault <span>Cougrand</span></h1>
-                <p class="role">
-                    Développeur <span class="typing" id="typing"></span>
-                </p>
-                <div class="tags">
-                    <span class="tag">JS</span>
-                    <span class="tag">Dart</span>
-                    <span class="tag">PHP</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">SQL</span>
-                    <span class="tag">OOP</span>
-                    <span class="tag">SOLID</span>
-                    <span class="tag">DDD</span>
-                    <span class="tag">CLEAN</span>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thibault Cougrand — Développeur Full Stack</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <div class="avatar">TC</div>
+            <h1>Thibault <span>Cougrand</span></h1>
+            <p class="role">Développeur <span class="typing" id="typing"></span></p>
+            <div class="tags">
+                <span class="tag">JS</span>
+                <span class="tag">Dart</span>
+                <span class="tag">PHP</span>
+                <span class="tag">Python</span>
+                <span class="tag">SQL</span>
+                <span class="tag">OOP</span>
+                <span class="tag">SOLID</span>
+                <span class="tag">DDD</span>
+                <span class="tag">CLEAN</span>
+            </div>
+            <button class="btn-pdf" id="download-cv" type="button" aria-label="Télécharger le CV au format PDF">
+                <!-- Icon DL -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m6 11 6 6 6-6" />
+                    <path d="M4 21h16" />
+                </svg>
+                Télécharger le CV (PDF)
+            </button>
+        </div>
+        <div class="scroll-hint">Découvrir</div>
+    </header>
+
+    <main id="main">
+        <div class="print-header">
+            <h1>Thibault Cougrand</h1>
+            <p class="print-role">Développeur Full Stack — Mobile &amp; Web</p>
+            <p class="print-contact">
+                thibault.cougrand@gmail.com · github.com/ThibaultCougrand
+            </p>
+        </div>
+        <section class="skills">
+            <div class="kicker reveal">Savoir-faire</div>
+            <h2 class="reveal">Compétences techniques</h2>
+            <div class="skills-grid">
+                <div class="skill-card reveal">
+                    <h3><span class="dot"></span>Mobile</h3>
+                    <div class="bar"><i data-w="100%"></i></div>
+                    <p>
+                        Applications cross platform Flutter, <br />
+                        state management (Riverpod), <br />
+                        applications natives (Kotlin, Swift), <br />
+                        application en production.
+                    </p>
+                </div>
+                <div class="skill-card reveal">
+                    <h3><span class="dot v"></span>APIs REST</h3>
+                    <div class="bar"><i data-w="100%"></i></div>
+                    <p>
+                        Conception et consommation de services RESTful (PHP, Python),
+                        <br />
+                        intégration Firebase, Supabase.
+                    </p>
+                </div>
+                <div class="skill-card reveal">
+                    <h3><span class="dot"></span>Frontend web</h3>
+                    <div class="bar"><i data-w="85%"></i></div>
+                    <p>
+                        HTML/CSS/JS, Bootstrap, JQuery, ThreeJS, VueJS/REACT, <br />
+                        state management, interfaces responsives et animations.
+                    </p>
+                </div>
+                <div class="skill-card reveal">
+                    <h3><span class="dot g"></span>Architecture & qualité</h3>
+                    <div class="bar"><i data-w="85%"></i></div>
+                    <p>
+                        OOP, principes SOLID & DDD, clean architecture, design pattern
+                        Strategy, abstraction de dépendances,
+                        <br />
+                        code lisible et maintenable.
+                    </p>
+                </div>
+                <div class="skill-card reveal">
+                    <h3><span class="dot v"></span>Backend web</h3>
+                    <div class="bar"><i data-w="70%"></i></div>
+                    <p>
+                        Symfony, NodeJS, MySQL, SQL Server, modélisation, requêtes,
+                        optimisation & normalisation de BDD.
+                    </p>
+                </div>
+                <div class="skill-card reveal">
+                    <h3><span class="dot g"></span>Outils & DevOps</h3>
+                    <div class="bar"><i data-w="50%"></i></div>
+                    <p>
+                        CMS Wordpress, Joomla, Prestashop, Windev. <br />
+                        Git, Docker, Outils de gestion de projet et de collaboration,
+                        veille technique active.
+                    </p>
                 </div>
             </div>
-            <div class="scroll-hint">Découvrir</div>
-        </header>
+        </section>
 
-        <main id="main">
-            <section class="skills">
-                <div class="kicker reveal">Savoir-faire</div>
-                <h2 class="reveal">Compétences techniques</h2>
-                <div class="skills-grid">
-                    <div class="skill-card reveal">
-                        <h3><span class="dot"></span>Mobile</h3>
-                        <div class="bar"><i data-w="100%"></i></div>
-                        <p>
-                            Applications cross platform Flutter, <br />
-                            state management (Riverpod), <br />
-                            applications natives (Kotlin, Swift), <br />
-                            application en production.
-                        </p>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3><span class="dot v"></span>APIs REST</h3>
-                        <div class="bar"><i data-w="100%"></i></div>
-                        <p>
-                            Conception et consommation de services RESTful (PHP,
-                            Python),
+        <section id="parcours">
+            <div class="kicker reveal">Parcours</div>
+            <h2 class="reveal">Expériences</h2>
+            <div class="timeline">
+                <div class="titem reveal">
+                    <span class="date">2024 — 2026</span>
+                    <h3>Congé parental</h3>
+                    <span class="place">Parent isolé, éducation de mes 3 enfants</span>
+                    <ul>
+                        <li>
+                            Développement d'un site vitrine pour
+                            <a href="https://www.gc-convoyage.fr/">GC Convoyage</a>.<br />
+                            <span class="stack">NEXTJS</span>
+                        </li>
+                        <li>
+                            Montée en compétences :
+                            <span class="stack">Typescript · VueJS · REACT · Swift</span>
+                        </li>
+                        <li>Scalping Trading en crypto.</li>
+                        <li>Changements de couches et préparations de biberons.</li>
+                    </ul>
+                </div>
+                <div class="titem reveal">
+                    <span class="date">2023 — 2024</span>
+                    <h3>Développeur indépendant</h3>
+                    <span class="place">Freelance</span>
+                    <ul>
+                        <li>
+                            Développement d'une application cross platform de bout en bout
+                            <a href="https://github.com/ThibaultCougrand/homeasier/tree/dev">Homeasier</a>
+                            : cadrage, design, architecture, backend + mobile, relations
+                            client. <br />
+                            <span class="stack">Flutter · Firebase</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="titem reveal">
+                    <span class="date">2021 — 2023</span>
+                    <h3>Développeur, puis Chef de projet</h3>
+                    <span class="place">Topdata · 100% télétravail</span>
+                    <ul>
+                        <li>
+                            Chef de projet de la conception à la mise en prod pour
+                            l’application mobile
+                            <a href="https://activroute.org/">Activ’Route</a>
+                            : pilotage d'équipe, planification, développement mobile + API,
+                            communication avec les parties prenantes. <br />
+                            <span class="stack">Flutter · PHP</span>
+                        </li>
+                        <li>
+                            Opérations de maintenance sur
+                            <a href="https://www.foreverliving.fr/FR/fr">Foreverliving</a>
+                            et son échosystème : codebase + BDD. <br />
+                            <span class="stack">Symfony · PHP Vanilla · SQLServer</span>
+                        </li>
+                        <li>
+                            Opérations de maintenance sur le CRM de
+                            <a href="https://www.topdata.fr/nos-solutions/crm-association/">Topdata</a>
+                            : module de payement multisources. <br />
+                            <span class="stack">PHP · Joomla</span>
+                        </li>
+                        <li>
+                            Opérations de maintenance sur divers sites clients (<a
+                                href="https://www.delubac.com/">Delubac</a>,
+                            <a href="https://agir.touscontribuables.org/tous-contribuables">Tous contribuables</a>,
+                            <a href="https://liguedesconducteurs.org/">Ligue de défense des conducteurs</a>) :
+                            générateur de PDF dynamique, maintenance.
                             <br />
-                            intégration Firebase, Supabase.
-                        </p>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3><span class="dot"></span>Frontend web</h3>
-                        <div class="bar"><i data-w="85%"></i></div>
-                        <p>
-                            HTML/CSS/JS, Bootstrap, JQuery, ThreeJS,
-                            VueJS/REACT, <br />
-                            state management, interfaces responsives et
-                            animations.
-                        </p>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3>
-                            <span class="dot g"></span>Architecture & qualité
-                        </h3>
-                        <div class="bar"><i data-w="85%"></i></div>
-                        <p>
-                            OOP, principes SOLID & DDD, clean architecture,
-                            design pattern Strategy, abstraction de dépendances,
+                            <span class="stack">PHP · Joomla</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="titem reveal">
+                    <span class="date">2020 - 2021</span>
+                    <h3>Développeur</h3>
+                    <span class="place">Pool Technologie · télétravail partiel</span>
+                    <ul>
+                        <li>
+                            Développement d’une application de CRM pour le service
+                            commercial de l’entreprise : Développement front mobile & web,
+                            MàJ de l’API, connexion à l’environnement Azure. <br />
+                            <span class="stack">Flutter · Python · Azure · SQLServer</span>
+                        </li>
+                        <li>
+                            Opérations de maintenance sur divers outils internes maisons :
+                            services production, programmation, qualité, emballage,
+                            expédition, après vente… <br />
+                            <span class="stack">Flutter · Windev · Azure · SQLServer</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="titem reveal">
+                    <span class="date">2020</span>
+                    <h3>Stage de fin d'étude</h3>
+                    <span class="place">Studio Gazoline</span>
+                    <ul>
+                        <li>
+                            Développement d’un site e-commerce et d’un module d’import de
+                            données CSV -> SQL pour
+                            <strong>JNC Mobile</strong> <br />
+                            <span class="stack">Prestashop</span>
+                        </li>
+                        <li>
+                            Opérations de maintenances sur sites vitrines & e-commerces.
                             <br />
-                            code lisible et maintenable.
-                        </p>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3><span class="dot v"></span>Backend web</h3>
-                        <div class="bar"><i data-w="70%"></i></div>
-                        <p>
-                            Symfony, NodeJS, MySQL, SQL Server, modélisation,
-                            requêtes, optimisation & normalisation de BDD.
-                        </p>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3><span class="dot g"></span>Outils & DevOps</h3>
-                        <div class="bar"><i data-w="50%"></i></div>
-                        <p>
-                            CMS Wordpress, Joomla, Prestashop, Windev. <br />
-                            Git, Docker, Outils de gestion de projet et de
-                            collaboration, veille technique active.
-                        </p>
-                    </div>
+                            <span class="stack">Wordpress · Prestashop · Joomla</span>
+                        </li>
+                        <li>
+                            Création d’un module JS de redirection de pages AJAX pour
+                            conserver une musique de fond pendant la navigation entre des
+                            pages elementor. <br />
+                            <span class="stack">Wordpress</span>
+                        </li>
+                    </ul>
                 </div>
-            </section>
-
-            <section id="parcours">
-                <div class="kicker reveal">Parcours</div>
-                <h2 class="reveal">Expériences</h2>
-                <div class="timeline">
-                    <div class="titem reveal">
-                        <span class="date">2024 — 2026</span>
-                        <h3>Congé parental</h3>
-                        <span class="place"
-                            >Parent isolé, éducation de mes 3 enfants</span
-                        >
-                        <ul>
-                            <li>
-                                Développement d'un site vitrine pour
-                                <a href="https://www.gc-convoyage.fr/"
-                                    >GC Convoyage</a
-                                >.<br />
-                                <span class="stack">NEXTJS</span>
-                            </li>
-                            <li>
-                                Montée en compétences :
-                                <span class="stack"
-                                    >Typescript · VueJS · REACT · Swift</span
-                                >
-                            </li>
-                            <li>Scalping Trading en crypto.</li>
-                            <li>
-                                Changements de couches et préparations de
-                                biberons.
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="titem reveal">
-                        <span class="date">2023 — 2024</span>
-                        <h3>Développeur indépendant</h3>
-                        <span class="place">Freelance</span>
-                        <ul>
-                            <li>
-                                Développement d'une application cross platform
-                                de bout en bout
-                                <a
-                                    href="https://github.com/ThibaultCougrand/homeasier/tree/dev"
-                                    >Homeasier</a
-                                >
-                                : cadrage, design, architecture, backend +
-                                mobile, relations client. <br />
-                                <span class="stack">Flutter · Firebase</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="titem reveal">
-                        <span class="date">2021 — 2023</span>
-                        <h3>Développeur, puis Chef de projet</h3>
-                        <span class="place">Topdata · 100% télétravail</span>
-                        <ul>
-                            <li>
-                                Chef de projet de la conception à la mise en
-                                prod pour l’application mobile
-                                <a href="https://activroute.org/"
-                                    >Activ’Route</a
-                                >
-                                : pilotage d'équipe, planification,
-                                développement mobile + API, communication avec
-                                les parties prenantes. <br />
-                                <span class="stack">Flutter · PHP</span>
-                            </li>
-                            <li>
-                                Opérations de maintenance sur
-                                <a href="https://www.foreverliving.fr/FR/fr"
-                                    >Foreverliving</a
-                                >
-                                et son échosystème : codebase + BDD. <br />
-                                <span class="stack"
-                                    >Symfony · PHP Vanilla · SQLServer</span
-                                >
-                            </li>
-                            <li>
-                                Opérations de maintenance sur le CRM de
-                                <a
-                                    href="https://www.topdata.fr/nos-solutions/crm-association/"
-                                    >Topdata</a
-                                >
-                                : module de payement multisources. <br />
-                                <span class="stack">PHP · Joomla</span>
-                            </li>
-                            <li>
-                                Opérations de maintenance sur divers sites
-                                clients (<a href="https://www.delubac.com/"
-                                    >Delubac</a
-                                >,
-                                <a
-                                    href="https://agir.touscontribuables.org/tous-contribuables"
-                                    >Tous contribuables</a
-                                >,
-                                <a href="https://liguedesconducteurs.org/"
-                                    >Ligue de défense des conducteurs</a
-                                >) : générateur de PDF dynamique, maintenance.
-                                <br />
-                                <span class="stack">PHP · Joomla</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="titem reveal">
-                        <span class="date">2020 - 2021</span>
-                        <h3>Développeur</h3>
-                        <span class="place"
-                            >Pool Technologie · télétravail partiel</span
-                        >
-                        <ul>
-                            <li>
-                                Développement d’une application de CRM pour le
-                                service commercial de l’entreprise :
-                                Développement front mobile & web, MàJ de l’API,
-                                connexion à l’environnement Azure. <br />
-                                <span class="stack"
-                                    >Flutter · Python · Azure · SQLServer</span
-                                >
-                            </li>
-                            <li>
-                                Opérations de maintenance sur divers outils
-                                internes maisons : services production,
-                                programmation, qualité, emballage, expédition,
-                                après vente… <br />
-                                <span class="stack"
-                                    >Flutter · Windev · Azure · SQLServer</span
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="titem reveal">
-                        <span class="date">2020</span>
-                        <h3>Stage de fin d'étude</h3>
-                        <span class="place">Studio Gazoline</span>
-                        <ul>
-                            <li>
-                                Développement d’un site e-commerce et d’un
-                                module d’import de données CSV -> SQL pour
-                                <strong>JNC Mobile</strong> <br />
-                                <span class="stack">Prestashop</span>
-                            </li>
-                            <li>
-                                Opérations de maintenances sur sites vitrines &
-                                e-commerces.
-                                <br />
-                                <span class="stack"
-                                    >Wordpress · Prestashop · Joomla</span
-                                >
-                            </li>
-                            <li>
-                                Création d’un module JS de redirection de pages
-                                AJAX pour conserver une musique de fond pendant
-                                la navigation entre des pages elementor. <br />
-                                <span class="stack">Wordpress</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="titem reveal">
-                        <span class="date">2016 — 2020</span>
-                        <h3>
-                            Formation — autodidacte puis titres professionnels
-                        </h3>
-                        <ul>
-                            <li>
-                                Concepteur, développeur d'application · BAC+3 ·
-                                Needemand · 2019 - 2020
-                            </li>
-                            <li>
-                                Développeur web & web mobile · BAC+2 · Simplon ·
-                                2018 - 2019
-                            </li>
-                            <li>
-                                Apprentissage du développement entamé en
-                                autodidacte en 2016.
-                            </li>
-                            <li>Dépannage informatique indépendant</li>
-                        </ul>
-                    </div>
-                    <div class="titem reveal">
-                        <span class="date">2011 — 2016</span>
-                        <h3>Autres expériences</h3>
-                        <ul>
-                            <li>
-                                Commis de cuisine saisonnier et serveur en
-                                extra. <br />
-                                <strong>Au Boudoir & Le Belleville</strong>
-                            </li>
-                            <li>
-                                CAP alternance en métallerie, menuiserie avec
-                                formation soudeur.
-                                <br />
-                                <strong>Somefer</strong>
-                            </li>
-                            <li>
-                                Apprenti régisseur son et lumière. <br />
-                                <strong>JMCP</strong>
-                            </li>
-                        </ul>
-                    </div>
+                <div class="titem reveal">
+                    <span class="date">2016 — 2020</span>
+                    <h3>Formation — autodidacte puis titres professionnels</h3>
+                    <ul>
+                        <li>
+                            Concepteur, développeur d'application · BAC+3 · Needemand · 2019
+                            - 2020
+                        </li>
+                        <li>
+                            Développeur web & web mobile · BAC+2 · Simplon · 2018 - 2019
+                        </li>
+                        <li>
+                            Apprentissage du développement entamé en autodidacte en 2016.
+                        </li>
+                        <li>Dépannage informatique indépendant</li>
+                    </ul>
                 </div>
-            </section>
-
-            <section id="projets">
-                <div class="kicker reveal">Réalisations</div>
-                <h2 class="reveal">Projets & mini-projets</h2>
-                <div class="projects">
-                    <a class="project reveal" href="https://activroute.org/">
-                        <h3>Activ'Route</h3>
-                        <div class="stack">Flutter · PHP</div>
-                        <p>
-                            Application mobile dont j'ai piloté le développement
-                            en tant que chef de projet : cadrage, architecture,
-                            livraison.
-                        </p>
-                    </a>
-                    <a
-                        class="project reveal"
-                        href="https://www.gc-convoyage.fr/"
-                    >
-                        <h3>GC Convoyage</h3>
-                        <div class="stack">NEXTJS · NodeJS</div>
-                        <p>
-                            Site vitrine sur une base REACT/NodeJS en vue de
-                            futures MàJ.
-                        </p>
-                    </a>
-                    <a
-                        class="project reveal"
-                        href="https://sw-fusion-awakening-calculator.web.app/"
-                    >
-                        <h3>SW fusion awakening calculator</h3>
-                        <div class="stack">Flutter</div>
-                        <p>
-                            Petit projet Flutter web. C'est un outil qui permet
-                            de cibler les ressources nécessaires à certains
-                            accomplissements dans un jeux vidéo.
-                        </p>
-                    </a>
-                    <a
-                        class="project reveal"
-                        href="https://github.com/ThibaultCougrand/homeasier/tree/dev"
-                    >
-                        <h3>Homeasier</h3>
-                        <div class="stack">Flutter · Firebase</div>
-                        <p>
-                            Application de gestion de foyer en cloud.
-                            Architecture maison basée sur les principes de clean
-                            architecture adapté à la gestion d'un state
-                            management front. <br />
-                            Projet malheureusement arrêté en cours de
-                            développement.
-                        </p>
-                    </a>
+                <div class="titem reveal">
+                    <span class="date">2011 — 2016</span>
+                    <h3>Autres expériences</h3>
+                    <ul>
+                        <li>
+                            Commis de cuisine saisonnier et serveur en extra. <br />
+                            <strong>Au Boudoir & Le Belleville</strong>
+                        </li>
+                        <li>
+                            CAP alternance en métallerie, menuiserie avec formation soudeur.
+                            <br />
+                            <strong>Somefer</strong>
+                        </li>
+                        <li>
+                            Apprenti régisseur son et lumière. <br />
+                            <strong>JMCP</strong>
+                        </li>
+                    </ul>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section id="contact">
-                <div class="kicker reveal">Contact</div>
-                <h2 class="reveal">Discutons-en</h2>
-                <div class="contact-cards reveal">
-                    <a class="ccard" href="mailto:thibault.cougrand@gmail.com"
-                        >✉️ Email</a
-                    >
-                    <a class="ccard" href="https://github.com/ThibaultCougrand/"
-                        >💻 GitHub</a
-                    >
-                    <a
-                        class="ccard"
-                        href="https://www.linkedin.com/in/thibault-c/"
-                        >💼 LinkedIn</a
-                    >
-                </div>
-            </section>
+        <section id="projets">
+            <div class="kicker reveal">Réalisations</div>
+            <h2 class="reveal">Projets & mini-projets</h2>
+            <div class="projects">
+                <a class="project reveal" href="https://activroute.org/">
+                    <h3>Activ'Route</h3>
+                    <div class="stack">Flutter · PHP</div>
+                    <p>
+                        Application mobile dont j'ai piloté le développement en tant que
+                        chef de projet : cadrage, architecture, livraison.
+                    </p>
+                </a>
+                <a class="project reveal" href="https://www.gc-convoyage.fr/">
+                    <h3>GC Convoyage</h3>
+                    <div class="stack">NEXTJS · NodeJS</div>
+                    <p>Site vitrine sur une base REACT/NodeJS en vue de futures MàJ.</p>
+                </a>
+                <a class="project reveal" href="https://sw-fusion-awakening-calculator.web.app/">
+                    <h3>SW fusion awakening calculator</h3>
+                    <div class="stack">Flutter</div>
+                    <p>
+                        Petit projet Flutter web. C'est un outil qui permet de cibler les
+                        ressources nécessaires à certains accomplissements dans un jeux
+                        vidéo.
+                    </p>
+                </a>
+                <a class="project reveal" href="https://github.com/ThibaultCougrand/homeasier/tree/dev">
+                    <h3>Homeasier</h3>
+                    <div class="stack">Flutter · Firebase</div>
+                    <p>
+                        Application de gestion de foyer en cloud. Architecture maison
+                        basée sur les principes de clean architecture adapté à la gestion
+                        d'un state management front. <br />
+                        Projet malheureusement arrêté en cours de développement.
+                    </p>
+                </a>
+            </div>
+        </section>
 
-            <footer>Thibault Cougrand · Développeur Full Stack · CV web</footer>
-        </main>
+        <section id="contact">
+            <div class="kicker reveal">Contact</div>
+            <h2 class="reveal">Discutons-en</h2>
+            <div class="contact-cards reveal">
+                <a class="ccard" href="mailto:thibault.cougrand@gmail.com">✉️ Email</a>
+                <a class="ccard" href="https://github.com/ThibaultCougrand/">💻 GitHub</a>
+                <a class="ccard" href="https://www.linkedin.com/in/thibault-c/">💼 LinkedIn</a>
+            </div>
+        </section>
 
-        <script src="js/main.js"></script>
-    </body>
+        <footer>Thibault Cougrand · Développeur Full Stack · CV web</footer>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+
 </html>
