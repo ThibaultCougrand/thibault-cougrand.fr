@@ -85,7 +85,6 @@ const io = new IntersectionObserver(
 // On met sous surveillance tous les éléments `.reveal` de la page.
 document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
 
-
 // Téléchargement du CV en PDF (impression navigateur)
 const printBtn = document.getElementById("download-cv");
 const originalTitle = document.title;
@@ -93,7 +92,6 @@ const pdfTitle = "CV - Thibault Cougrand - Développeur Full Stack";
 
 document.addEventListener("beforeprint", () => {
   document.title = pdfTitle;
-
 });
 
 document.addEventListener("afterprint", () => {
