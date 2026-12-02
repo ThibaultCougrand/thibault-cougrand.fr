@@ -42,11 +42,35 @@ body {
   pointer-events: none;
 }
 
+/* ---------- Transition héro -> contenu (vol vers la profondeur) ---------- */
+
+.intro {
+  height: 100vh;
+}
+
+/* La suite du site passe au premier plan au-dessus du héro */
+main {
+  position: relative;
+  z-index: 2;
+  transform-origin: 50% 30%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    height: auto;
+  }
+
+  .hero {
+    position: relative;
+  }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
   height: 100vh;
   height: 100svh;
+  position: sticky;
   top: 0;
   z-index: 1;
   display: flex;
