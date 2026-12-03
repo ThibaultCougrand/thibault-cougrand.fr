@@ -563,6 +563,11 @@ footer {
     display: none;
   }
 
+  /* Neutraliser la transition 3D à l'impression */
+  .intro {
+    height: auto;
+  }
+
   .hero {
     height: auto;
   }
