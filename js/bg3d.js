@@ -217,6 +217,12 @@ import * as THREE from "./vendor/three.module.js";
   const hint = document.querySelector(".scroll-hint"); // "Découvrir"
   const main = document.querySelector("main"); // la suite du site
 
+  // Pré-promotion de `main` en layer composité : sans cela, la première frame
+  // de la transition déclenche la rasterisation de toute la page d'un coup
+  // (à-coup visible au démarrage de l'animation, surtout sur mobile).
+  // Retiré dans clearIntroStyles une fois la transition terminée.
+  if (main) main.style.willChange = "transform, opacity";
+
   // Interpolation douce entre a et b (0 en dessous de a, 1 au-dessus de b,
   // courbe en S entre les deux). Version JS de smoothstep() en GLSL.
   function smoothstep(a, b, x) {
@@ -232,9 +238,9 @@ import * as THREE from "./vendor/three.module.js";
   const HERO = {
     growEnd: 0.8, // P auquel le héro atteint sa taille maximale
     growAmount: 1.2, // amplitude : scale final = 1 + growAmount (~2.2x)
-    fadeStart: 0.3, // P de début du fondu du héro
-    fadeEnd: 0.75, // P auquel le héro est totalement invisible
-    blurMax: 8, // flou max en px : le héro "sort du focus" en passant devant
+    fadeStart: isMobile ? 0.1 : 0.3, // P de début du fondu du héro
+    fadeEnd: isMobile ? 0.3 : 0.75, // P auquel le héro est totalement invisible
+    blurMax: isMobile ? 0 : 8,
   };
   const SITE = {
     start: 0.44, // P d'apparition du site (= quand son bord atteint le bas
@@ -279,7 +285,7 @@ import * as THREE from "./vendor/three.module.js";
   // ---------------------------------------------------------------------------
   function progress() {
     const introH = intro ? intro.offsetHeight : window.innerHeight;
-    return Math.min(Math.max(window.scrollY / introH, 0), 0.9);
+    return Math.min(Math.max(window.scrollY / introH, 0), 1.05);
   }
 
   // Les styles de transition sont appliqués en inline. Une fois P > 1 on les
@@ -298,6 +304,7 @@ import * as THREE from "./vendor/three.module.js";
     if (main) {
       main.style.transform = "";
       main.style.opacity = "";
+      main.style.willChange = "";
     }
     cleared = true;
   }
@@ -322,7 +329,9 @@ import * as THREE from "./vendor/three.module.js";
       );
       // Flou progressif : le héro passe "hors focus" en sortant de l'écran
       heroContent.style.filter =
-        P > 0.01 ? `blur(${(HERO.blurMax * P).toFixed(1)}px)` : "";
+        P > 0.01 && HERO.blurMax > 0
+          ? `blur(${(HERO.blurMax * P).toFixed(1)}px)`
+          : "";
     }
 
     // --- "Découvrir" s'efface dès les premiers pixels de scroll ---------------
@@ -357,22 +366,35 @@ import * as THREE from "./vendor/three.module.js";
   // 11. BOUCLE D'ANIMATION (appelée ~60 fois/seconde par le navigateur)
   // ---------------------------------------------------------------------------
   const clock = new THREE.Clock(); // horloge Three.js : temps écoulé en secondes
+  // Progression lissée (voir frame()) : null tant que non initialisée.
+  let smoothP = null;
 
   function frame() {
+    const dt = clock.getDelta();
     const t = clock.getElapsedTime();
     const P = progress();
+
+    // Lissage de la progression : sur mobile le défilement est géré par le
+    // thread de compositing, et scrollY arrive donc par à-coups dans la boucle
+    // rAF. On interpole vers la valeur cible avec une constante de temps
+    // indépendante du framerate : le mouvement reste continu même si les
+    // échantillons de scroll sautent (le choix de l'utilisateur reste respecté :
+    // si le scroll s'arrête, la valeur converge et se fige).
+    if (smoothP === null) smoothP = P;
+    smoothP += (P - smoothP) * (1 - Math.exp(-14 * dt));
 
     // Position caméra : avance lente permanente (t * 0.5, même à l'arrêt ça vit)
     // + avance liée au scroll (jusqu'à 2 unités de progression, ensuite figée)
     u.uTime.value = t;
-    u.uCamZ.value = CAM_START + Math.min(P, 2) * CAM_SPEED + t * 0.5;
+    u.uCamZ.value = CAM_START + Math.min(smoothP, 2) * CAM_SPEED + t * 0.5;
 
     // Opacité globale du champ :
     //   - fondu d'entrée de 1.6 s au chargement de la page
     //   - lumineux dans le héro, puis atténué (voile d'étoiles discret) une fois
     //     la transition passée, pour ne jamais gêner la lecture
     const introFade = smoothstep(0, 1, Math.min(t / 1.6, 1));
-    u.uOpacity.value = (0.85 - 0.5 * smoothstep(0.55, 1.1, P)) * introFade;
+    u.uOpacity.value =
+      (0.85 - 0.5 * smoothstep(0.55, 1.1, smoothP)) * introFade;
 
     // Lissage de la parallaxe souris puis orientation de la caméra
     cur.x += (mouse.x - cur.x) * 0.04;
@@ -383,7 +405,7 @@ import * as THREE from "./vendor/three.module.js";
     camera.updateProjectionMatrix();
 
     // Héro qui grossit + site qui arrive du fond, selon la progression
-    applyIntroStyles(P);
+    applyIntroStyles(smoothP);
 
     renderer.render(scene, camera);
     requestAnimationFrame(frame); // rappelle frame() à la prochaine frame

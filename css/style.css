@@ -46,6 +46,7 @@ body {
 
 .intro {
   height: 100vh;
+  overflow: clip;
 }
 
 /* La suite du site passe au premier plan au-dessus du héro */
