@@ -539,7 +539,8 @@ footer {
 @media print {
   @page {
     size: A4;
-    margin: 10mm;
+    margin: 0;
+    padding: 10mm;
   }
 
   html,
